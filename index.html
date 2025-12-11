@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description"
+    content="Stream free indie music with offline downloads. A beautiful, cross-platform music player.">
+  <meta name="theme-color" content="#1DB954">
+
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VibeStream">
+
+  <title>VibeStream - Free Music Streaming</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231DB954' width='100' height='100' rx='20'/><text y='75' font-size='70' fill='white' font-family='Arial,sans-serif'>♪</text></svg>">
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">♪</div>
+        <span>VibeStream</span>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-section-title">Menu</div>
+        <div class="nav-item active" data-view="home">
+          <span class="nav-item-icon">🏠</span>
+          <span>Home</span>
+        </div>
+        <div class="nav-item" data-view="search">
+          <span class="nav-item-icon">🔍</span>
+          <span>Search</span>
+        </div>
+        <div class="nav-item" data-view="library">
+          <span class="nav-item-icon">📚</span>
+          <span>Your Library</span>
+        </div>
+      </nav>
+
+      <nav class="nav-section">
+        <div class="nav-section-title">Playlists</div>
+        <div class="nav-item" data-view="liked">
+          <span class="nav-item-icon">❤️</span>
+          <span>Liked Songs</span>
+        </div>
+        <div class="nav-item" data-view="downloads">
+          <span class="nav-item-icon">⬇️</span>
+          <span>Downloads</span>
+        </div>
+      </nav>
+
+      <div style="margin-top: auto;">
+        <div class="nav-item" id="theme-toggle">
+          <span class="nav-item-icon">🌙</span>
+          <span>Dark Mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="nav-buttons">
+          <button class="btn-icon" id="menu-toggle" aria-label="Toggle menu">
+            <span>☰</span>
+          </button>
+          <button class="btn-icon" id="back-btn" aria-label="Go back">
+            <span>←</span>
+          </button>
+          <button class="btn-icon" id="forward-btn" aria-label="Go forward">
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="search-input"
+            placeholder="Search for songs, albums, or artists..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="btn-icon" id="install-btn" aria-label="Install app" style="display: none;">
+          <span>📲</span>
+        </button>
+        <button class="btn-icon" id="settings-btn" aria-label="Settings">
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      <!-- Content will be dynamically loaded here -->
+      <div class="content-header">
+        <h1 class="content-title">Welcome to VibeStream</h1>
+        <p class="content-subtitle">Discover free indie music from talented artists worldwide</p>
+      </div>
+
+      <section id="home-view">
+        <h2 class="text-2xl font-bold" style="margin-bottom: var(--space-6);">Featured Tracks</h2>
+        <div class="track-grid" id="featured-tracks">
+          <!-- Loading skeletons -->
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Player Bar -->
+    <div class="player-bar">
+      <div class="player-track-info">
+        <img
+          src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23292929' width='100' height='100'/><text y='65' x='50' text-anchor='middle' font-size='50' fill='%23727272'>♪</text></svg>"
+          alt="Album artwork" class="player-artwork" id="player-artwork">
+        <div class="player-details">
+          <div class="player-track-name truncate" id="player-track-name">No track playing</div>
+          <div class="player-track-artist truncate" id="player-track-artist">Select a song to start</div>
+        </div>
+        <div class="action-icons">
+          <button class="action-icon" id="like-btn" aria-label="Like">
+            <span>🤍</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <div class="player-buttons">
+          <button class="btn-icon" id="shuffle-btn" aria-label="Shuffle">
+            <span>🔀</span>
+          </button>
+          <button class="btn-icon" id="prev-btn" aria-label="Previous">
+            <span>⏮️</span>
+          </button>
+          <button class="btn-icon btn-icon-lg btn-play" id="play-btn" aria-label="Play">
+            <span>▶️</span>
+          </button>
+          <button class="btn-icon" id="next-btn" aria-label="Next">
+            <span>⏭️</span>
+          </button>
+          <button class="btn-icon" id="repeat-btn" aria-label="Repeat">
+            <span>🔁</span>
+          </button>
+        </div>
+
+        <div class="player-progress">
+          <span class="player-time current" id="current-time">0:00</span>
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="player-time" id="total-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-volume">
+        <button class="btn-icon" id="volume-btn" aria-label="Volume">
+          <span>🔊</span>
+        </button>
+        <div class="volume-bar" id="volume-bar">
+          <div class="volume-fill" id="volume-fill" style="width: 100%"></div>
+        </div>
+        <button class="btn-icon" id="queue-btn" aria-label="Queue">
+          <span>📋</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="audio-player"></audio>
+
+  <!-- Scripts -->
+  <script src="js/config.js?v=2"></script>
+  <script src="js/storage/db.js?v=2"></script>
+  <script src="js/api/jamendo.js?v=2"></script>
+  <script src="js/api/mock-data.js?v=2"></script>
+  <script src="js/player/audio-engine.js?v=2"></script>
+  <script src="js/player/playlist-manager.js?v=2"></script>
+  <script src="js/download/download-manager.js?v=2"></script>
+  <script src="js/ui/notifications.js?v=2"></script>
+  <script src="js/ui/player-ui.js?v=2"></script>
+  <script src="js/ui/library-view.js?v=2"></script>
+  <script src="js/ui/search-view.js?v=2"></script>
+  <script src="js/ui/downloads-view.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(reg => console.log('Service Worker registered:', reg.scope))
+          .catch(err => console.error('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+
+</html>
